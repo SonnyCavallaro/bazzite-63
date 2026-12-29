@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Installs or updates, from Flathub, every Flatpak of Bazzite's default list,
-# the apps 42-flatpak-apps.sh added to it included. Nothing in Bazzite reads
-# that list any more, so a host that switched to this image never gets
-# what the image added; this is the root half of `ujust
+# Installs or updates, from Flathub, every Flatpak of this image's default
+# list, written by 42-flatpak-apps.sh. It is the root half of `ujust
 # install-default-flatpaks`, on demand: nothing installs at boot.
 #
 # Usage: bazzite-63-flatpak-manager install      (root) one transaction per ref
@@ -16,7 +14,7 @@
 #   ones installed anyway, the reason on stderr as `ERROR: …`.
 set -euo pipefail
 
-INSTALL_LIST=${INSTALL_LIST:-/usr/share/ublue-os/bazzite/flatpak/install}
+INSTALL_LIST=${INSTALL_LIST:-/usr/share/bazzite-63/flatpak-apps}
 
 # --- the install --------------------------------------------------------------
 

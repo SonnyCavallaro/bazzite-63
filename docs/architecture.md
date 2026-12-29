@@ -67,7 +67,7 @@ Each script owns one artefact and ships a `--self-test`.
 | `12-host-helpers.sh`    | the base's `migrate`, `verify-host` and `host.sh` renamed onto `ghcr.io/sonnycavallaro`, each anchor checked first                           |
 | `40-firefox-flatpak.sh` | bazzite-mx's Firefox RPM removed, its Flatpak's Bazaar block dropped, each anchor checked                                                 |
 | `41-chrome.sh`          | Chrome pinned, from Google's server, payload in `/usr/lib/opt/google`, the default browser; Flatpak blocked in Bazaar, helpers to Chrome     |
-| `42-flatpak-apps.sh`    | this image's apps appended to Bazzite's default Flatpak list, each once, its VulkanLayer runtimes and Firefox dropped                        |
+| `42-flatpak-apps.sh`    | this image's apps written as its default Flatpak list                                                                                        |
 | `43-tn5250.sh`          | tn5250 and xt5250, the IBM i 5250 terminal, from Fedora's repositories                                                                       |
 | `45-konsole-profile.sh` | asserts the base still seeds the skel `profile.ps1` into older homes; the files come from `system_files/`                                  |
 | `47-segoe-font.sh`      | Segoe UI Variable in the five font keys of `/etc/xdg/kdeglobals`                                                                             |

@@ -18,8 +18,8 @@ onto a release only through the gate that verified its signature.
 - Firefox out of the image: bazzite-mx's Fedora RPM removed, Bazzite's Flatpak allowed.
 - Google Chrome as a system RPM from Google's repository, the default web browser, its Flatpak
   hidden in Bazaar.
-- Thunderbird, Proton Pass, DBeaver, Remmina, Parsec and Discord in Bazzite's default Flatpak
-  list, installed with the rest of it on demand (`ujust install-default-flatpaks`).
+- Thunderbird, Proton Pass, DBeaver, Remmina, Parsec and Discord in the image's default
+  Flatpak list, installed on demand (`ujust install-default-flatpaks`).
 - Konsole opens PowerShell, its profile wired to Homebrew and mise, bash until pwsh exists.
 - Segoe UI Variable as Plasma's interface font, downloaded into each home at its first login.
 - The user half of a host, `ujust setup-b63 status|plan|apply`, and

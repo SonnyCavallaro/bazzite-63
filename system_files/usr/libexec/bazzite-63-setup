@@ -9,7 +9,7 @@
 #        bazzite-63-setup apply           do it, asking before each step
 #        bazzite-63-setup --self-test     status, plan and apply on fixture homes
 #   Not as root: every step is per user, and the ones that need root sudo
-#   inside their own recipe. The self-test's fixture: INSTALL_LIST=<file>,
+#   inside their own recipe. The self-test's fixture:
 #   IMAGE_APPS=<file>, MX_PROFILE_SUM=<file>, BREW_PREFIX=<dir>,
 #   ASK_WITHOUT_TERMINAL=1 (ugum asked with no terminal) and the commands
 #   found first on PATH (flatpak, rpm-ostree, xdg-mime, fc-list, ugum, ujust).
@@ -22,7 +22,6 @@
 #   on stderr.
 set -euo pipefail
 
-INSTALL_LIST=${INSTALL_LIST:-/usr/share/ublue-os/bazzite/flatpak/install}
 IMAGE_APPS=${IMAGE_APPS:-/usr/share/bazzite-63/flatpak-apps}
 # The SHA-256 of bazzite-mx's skel profile.ps1, which has no Homebrew or mise.
 MX_PROFILE_SUM=${MX_PROFILE_SUM:-/usr/share/bazzite-63/bazzite-mx-profile.sha256}
@@ -55,7 +54,7 @@ missing_flatpaks() {
         if ! grep -qxF "$ref" <<< "$installed"; then
             echo "$ref"
         fi
-    done < <(grep -vE '^[[:space:]]*(#|$)' "$INSTALL_LIST" || true)
+    done < <(grep -vE '^[[:space:]]*(#|$)' "$IMAGE_APPS" || true)
 }
 
 # Whether one of the image's own apps is installed: the default set was taken,
@@ -355,7 +354,7 @@ self_test_fail() {
 # first on PATH; only the finished home's BREW_PREFIX holds a stand-in pwsh.
 run_in() {
     env -u XDG_CONFIG_HOME -u XDG_DATA_HOME HOME="$1" PATH="$SELF_TEST_DIR/bin:$PATH" \
-        INSTALL_LIST="$SELF_TEST_DIR/list" IMAGE_APPS="$SELF_TEST_DIR/apps" \
+        IMAGE_APPS="$SELF_TEST_DIR/apps" \
         MX_PROFILE_SUM="$SELF_TEST_DIR/mx-profile.sha256" \
         STUB_UJUST_LOG="$SELF_TEST_DIR/ujust.log" \
         STUB_UGUM_LOG="$SELF_TEST_DIR/ugum.log" \
@@ -504,8 +503,6 @@ self_test() {
     DONE_FLATPAKS="org.mozilla.firefox me.proton.Pass com.discordapp.Discord"
 
     self_test_write_stubs "$SELF_TEST_DIR"
-    printf '%s\n' org.mozilla.firefox me.proton.Pass com.discordapp.Discord \
-        > "$SELF_TEST_DIR/list"
     printf '%s\n' me.proton.Pass com.discordapp.Discord > "$SELF_TEST_DIR/apps"
     # A new account holds the skel mise config and profile.ps1, not pwsh.
     mkdir -p "$SELF_TEST_DIR/new/.config/mise" "$SELF_TEST_DIR/new/.config/powershell" \

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Smoke test of 42-flatpak-apps.sh: each app once in Bazzite's default list,
-# no VulkanLayer runtime and no Firefox in it, the apps alone in their own
-# file; the installer's self-test.
+# Smoke test of 42-flatpak-apps.sh: the image's apps, and nothing else, in the
+# default Flatpak list; the installer reads that list, and its self-test.
 #
 # Usage: run by tests/run.sh inside the image (offline, on the cleaned tree).
 # Output: one `OK: <what>` or `FAIL: <what>` line per check, on stdout.
@@ -11,34 +10,13 @@ set -euo pipefail
 # shellcheck source=lib.sh
 source "$(dirname "$(realpath "$0")")/lib.sh"
 
-INSTALL_LIST=/usr/share/ublue-os/bazzite/flatpak/install
 IMAGE_APPS=/usr/share/bazzite-63/flatpak-apps
+MANAGER=/usr/libexec/bazzite-63-flatpak-manager
 APPS="org.mozilla.thunderbird me.proton.Pass io.dbeaver.DBeaverCommunity org.remmina.Remmina"
 APPS+=" com.parsecgaming.parsec com.discordapp.Discord"
 
 check_install_list() {
-    local app listed wrong=""
-
-    for app in $APPS; do
-        if [ "$(grep -cxF "$app" "$INSTALL_LIST" || true)" != 1 ]; then
-            wrong+=" $app"
-        fi
-    done
-
-    if grep -q -e VulkanLayer -e org.mozilla.firefox "$INSTALL_LIST"; then
-        wrong+=" a VulkanLayer runtime or Firefox"
-    fi
-
-    # One of Bazzite's own apps, which the list keeps.
-    if [ "$(grep -cx com.github.tchx84.Flatseal "$INSTALL_LIST" || true)" != 1 ]; then
-        wrong+=" Bazzite's entries lost"
-    fi
-
-    if [ -z "$wrong" ]; then
-        echo "OK: $INSTALL_LIST keeps Bazzite's apps, adds each app once, no runtime or Firefox"
-    else
-        echo "FAIL: $INSTALL_LIST:$wrong"
-    fi
+    local listed
 
     listed=$(paste -sd ' ' "$IMAGE_APPS" 2> /dev/null || true)
 
@@ -47,7 +25,13 @@ check_install_list() {
     else
         echo "FAIL: $IMAGE_APPS: ${listed:-missing}"
     fi
+
+    if grep -qxF "INSTALL_LIST=\${INSTALL_LIST:-$IMAGE_APPS}" "$MANAGER"; then
+        echo "OK: $MANAGER installs that list"
+    else
+        echo "FAIL: $MANAGER does not read $IMAGE_APPS"
+    fi
 }
 
 check_install_list
-check_self_test flatpak-manager /usr/libexec/bazzite-63-flatpak-manager
+check_self_test flatpak-manager "$MANAGER"

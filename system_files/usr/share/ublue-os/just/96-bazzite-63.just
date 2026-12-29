@@ -2,7 +2,7 @@
 # The image's own recipes, imported after bazzite-mx's by 70-justfile.sh,
 # which refuses a name defined twice.
 
-# Install or update the default Flatpak set: Bazzite's list and this image's apps.
+# Install or update the default Flatpak set: this image's apps.
 [group("apps")]
 install-default-flatpaks ACTION="":
     #!/usr/bin/bash
@@ -12,10 +12,9 @@ install-default-flatpaks ACTION="":
 
     if [ "$OPTION" == "help" ]; then
       echo "Usage: ujust install-default-flatpaks"
-      echo "Installs from Flathub, or updates, every Flatpak of Bazzite's default list,"
-      echo "Bazzite's apps first, with this image's after them, one ref at a time. Nothing"
-      echo "installs at boot; run it again to retry a ref that failed. Remove what you do"
-      echo "not want afterwards."
+      echo "Installs from Flathub, or updates, every Flatpak of this image's default list,"
+      echo "one ref at a time. Nothing installs at boot; run it again to retry a ref that"
+      echo "failed. Remove what you do not want afterwards."
       exit 0
     fi
 

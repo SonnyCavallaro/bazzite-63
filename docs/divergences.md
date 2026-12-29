@@ -114,17 +114,13 @@ once.
 The image's other GUI apps are Flatpaks, which update in place without a rebuild or a reboot:
 Thunderbird, Proton Pass, DBeaver, Remmina, Parsec and Discord (`org.mozilla.thunderbird`,
 `me.proton.Pass`, `io.dbeaver.DBeaverCommunity`, `org.remmina.Remmina`,
-`com.parsecgaming.parsec`, `com.discordapp.Discord`). `42-flatpak-apps.sh` appends each to
-Bazzite's default list, `/usr/share/ublue-os/bazzite/flatpak/install`, after Bazzite's own
-entries and once, and drops from the list Firefox (§ Firefox out of the image) and the
-VulkanLayer runtimes, which Bazzite pins there to 23.08, against 25.08 in its ISO's
-`installer/kde_flatpaks/flatpaks`: neither is this image's choice. The app ids go alone into
-`/usr/share/bazzite-63/flatpak-apps` too.
+`com.parsecgaming.parsec`, `com.discordapp.Discord`). `42-flatpak-apps.sh` writes them to
+`/usr/share/bazzite-63/flatpak-apps`, the image's default list. Bazzite's own apps are not in it:
+its ISO installs them from `installer/kde_flatpaks/flatpaks` (`installer/build.sh`), and the image
+has carried no list of them since bazzite commit 0d6a1407.
 
-Nothing in Bazzite reads that list any more: its ISO installs `installer/kde_flatpaks/flatpaks`
-(`installer/build.sh`), and `bazzite-flatpak-manager` stopped reading it in bazzite commit
-6c24e91c, so a host that rebased onto the image never gets it. `ujust install-default-flatpaks`
-runs `bazzite-63-flatpak-manager install` through sudo: one
+A host that rebased onto the image gets none of these apps by itself.
+`ujust install-default-flatpaks` runs `bazzite-63-flatpak-manager install` through sudo: one
 `flatpak install --system --or-update flathub <ref>` per entry, in the list's order, so a ref
 Flathub renamed or dropped prints a `WARN:` line and the others still install; the run exits 1
 when one failed, and a second run retries it. Nothing installs at boot: the set is the user's to
